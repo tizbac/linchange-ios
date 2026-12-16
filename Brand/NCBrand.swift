@@ -61,19 +61,19 @@ struct NextcloudVersion: Comparable {
 final class NCBrandOptions: @unchecked Sendable {
     static let shared = NCBrandOptions()
 
-    var brand: String = "Nextcloud"
-    var brandUserAgent: String = ""
-    var textCopyrightNextcloudiOS: String = "Nextcloud Matheria for iOS %@ © 2026"
-    var textCopyrightNextcloudServer: String = "Nextcloud Server %@"
+    var brand: String = "Linchange"
+    var brandUserAgent: String = "Linchange"
+    var textCopyrightNextcloudiOS: String = "Linchange for iOS %@ © 2026"
+    var textCopyrightNextcloudServer: String = "Linchange Server %@"
     var loginBaseUrl: String = ""
     var pushNotificationServerProxy: String = ""
-    var linkLoginHost: String = "https://nextcloud.com/install"
-    var linkloginPreferredProviders: String = "https://nextcloud.com/signup-ios"
-    var webLoginAutenticationProtocol: String = "nc://"                                        // example "abc://"
-    var privacy: String = "https://nextcloud.com/privacy"
-    var sourceCode: String = "https://github.com/nextcloud/ios"
+    var linkLoginHost: String = "https://github.com/tizbac/linchange-ios"
+    var linkloginPreferredProviders: String = "https://github.com/tizbac/linchange-ios"
+    var webLoginAutenticationProtocol: String = "linchange://"                                        // example "abc://"
+    var privacy: String = "https://github.com/tizbac/linchange-ios"
+    var sourceCode: String = "https://github.com/tizbac/linchange-ios"
     var mobileconfig: String = "/remote.php/dav/provisioning/apple-provisioning.mobileconfig"
-    var appStoreUrl: String = "https://apps.apple.com/in/app/nextcloud/id1125420102"
+    var appStoreUrl: String = ""
 
     var doNotAskPasscodeAtStartup: Bool = false
 
@@ -81,8 +81,8 @@ final class NCBrandOptions: @unchecked Sendable {
     var folderDefaultAutoUpload: String = "Photos"
 
     // Capabilities Group
-    var capabilitiesGroup: String = "group.it.twsweb.Crypto-Cloud"
-    var capabilitiesGroupApps: String = "group.com.nextcloud.apps"
+    var capabilitiesGroup: String = "group.com.linchange.app"
+    var capabilitiesGroupApps: String = "group.com.linchange.apps"
 
     // BRAND ONLY
     var use_AppConfig: Bool = false
@@ -157,7 +157,7 @@ final class NCBrandOptions: @unchecked Sendable {
         }
 
         if pushNotificationServerProxy.isEmpty,
-            brand == "Nextcloud" {
+            brand == "Linchange" {
             pushNotificationServerProxy = "https://push-notifications.nextcloud.com"
             // DEBUG SERVER PUSH
             // pushNotificationServerProxy = "https://c0004.customerpush.nextcloud.com"

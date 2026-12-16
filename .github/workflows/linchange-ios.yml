@@ -1,0 +1,38 @@
+# Builds the Linchange iOS app on a macOS runner and uploads the simulator
+# app. Signing, App Store uploads and Nextcloud update services are not used.
+name: Linchange iOS
+on:
+  push:
+    branches: ["master", "main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: iOS Simulator build
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Provide the Firebase configuration mock
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/firebase/quickstart-ios/master/mock-GoogleService-Info.plist \
+            -o GoogleService-Info.plist
+      - name: Build the app
+        run: |
+          xcodebuild \
+            -project Nextcloud.xcodeproj \
+            -scheme Nextcloud \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linchange-ios
+          path: |
+            build/Build/Products/**/*.app
+          if-no-files-found: warn
