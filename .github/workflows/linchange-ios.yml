@@ -36,3 +36,5 @@ jobs:
           path: |
             build/Build/Products/**/*.app
           if-no-files-found: warn
+
+# Linchange iOS fork build (registration touch).
